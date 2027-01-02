@@ -150,6 +150,7 @@ We will add `Pet` model to `app/models.py`.
 
 (...)
 
+
 class Pet(Base):
     __tablename__ = "pet"
 
@@ -158,7 +159,6 @@ class Pet(Base):
         ForeignKey("user_account.user_id", ondelete="CASCADE"),
     )
     pet_name: Mapped[str] = mapped_column(String(50), nullable=False)
-
 ```
 
 Note, we are using super powerful SQLAlchemy feature here - Mapped and mapped_column were first introduced in SQLAlchemy 2.0, if this syntax is new for you, read carefully "what's new" part of documentation https://docs.sqlalchemy.org/en/20/changelog/whatsnew_20.html.
@@ -203,7 +203,6 @@ There are only 2 files: `requests.py` and `responses.py` in `schemas` folder and
 
 class PetCreateRequest(BaseRequest):
     pet_name: str
-
 ```
 
 ```python
@@ -216,7 +215,6 @@ class PetResponse(BaseResponse):
     id: int
     pet_name: str
     user_id: str
-
 ```
 
 <br>
@@ -272,7 +270,6 @@ async def get_all_my_pets(
     )
 
     return list(pets.all())
-
 ```
 
 Also, we need to add newly created endpoints to router.
@@ -287,7 +284,6 @@ from app.api.endpoints import auth, pets, users
 (...)
 
 api_router.include_router(pets.router, prefix="/pets", tags=["pets"])
-
 ```
 
 <br>
@@ -353,8 +349,6 @@ async def test_get_all_my_pets(
             "id": pet2.id,
         },
     ]
-
-
 ```
 
 ## Design
