@@ -359,6 +359,10 @@ This template has by default included `Dockerfile` with [Uvicorn](https://www.uv
 
 If you prefer other webservers for FastAPI, check out [Nginx Unit](https://unit.nginx.org/), [Daphne](https://github.com/django/daphne), [Hypercorn](https://pgjones.gitlab.io/hypercorn/index.html).
 
+### CI/CD - Docker image
+
+The [dev-build workflow](.github/workflows/dev_build.yml) builds the `linux/amd64` and `linux/arm64` image on every pull request without pushing it. It publishes to Docker Hub (`furyhawk/listen`) on pushes to `main` (`main`, `sha-<commit>`), version tags and releases (`v<version>`, `<version>`, `<major>.<minor>`, `<major>` for non-zero majors, `sha-<commit>`, `latest`), after tests pass on `release/**` branches, and on manual `workflow_dispatch` using the supplied `tag` input. Publishing requires the `DOCKER_USER` and `DOCKER_PASS` repository secrets.
+
 ### Docs URL, CORS and Allowed Hosts
 
 There are some **opinionated** default settings in `/app/main.py` for documentation, CORS and allowed hosts.
